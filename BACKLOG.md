@@ -24,8 +24,8 @@ Trạng thái chỉ được tick khi có bằng chứng thật; chi tiết ở 
 | T16 | P1 | Nhạc/Maps/ICS/share/QR | ✅* | ICS/share/QR chạy; Maps ẩn khi thiếu URL; nhạc ẩn khi thiếu file |
 | T17 | P0 | Metadata/OG/tối ưu ảnh | ✅ | OG PNG 200, JSON-LD, next/image |
 | T18 | P0 | QA data/permission/motion | 🟡 | Unit/build/HTTP pass; DB/RLS/mobile thật chưa test |
-| T19 | P0 | Preview + smoke test | ⛔ | Chưa có Vercel auth |
-| T20 | P0 | Production + vận hành | ⛔ | Chưa deploy |
+| T19 | P0 | Preview + smoke test | 🟡 | Production smoke test pass; chưa test DB/RSVP vì chưa apply migration |
+| T20 | P0 | Production + vận hành | 🟡 | Đã deploy https://graduation-tin.vercel.app; chờ DB + ảnh thật |
 
 ## Hiện tại
 

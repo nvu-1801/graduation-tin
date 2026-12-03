@@ -1,24 +1,18 @@
 # Vercel deployment runbook
 
-Trạng thái 03/12/2026: **chưa deploy**. `web/` đã build production thành công local; `vercel.json` sẵn sàng.
-Chưa có Vercel CLI/token trên máy và chưa tạo project.
+Trạng thái 03/12/2026: **đã deploy production** tại https://graduation-tin.vercel.app.
+Project `graduation-tin` (team `nguyen-vus-projects-0643d880`), Root Directory `web`, đã kết nối GitHub `nvu-1801/graduation-tin`.
+Env Production đã có Supabase URL/key, EVENT_ID, INTAKE_HASH_SECRET, NEXT_PUBLIC_SITE_URL.
+Database chưa apply migration nên RSVP trả 503; xem docs/05.
 
-## Deploy nhanh khi có quyền
+## Deploy lại
 
 ```powershell
-# 1. Push repo (Root Directory = web khi import)
-git push -u origin main
-
-# 2. Hoặc CLI
-npx vercel login
 cd web
-npx vercel link
-npx vercel env add NEXT_PUBLIC_SUPABASE_URL production
-# ... thêm các biến còn lại cho production + preview
 npx vercel --prod
 ```
 
-Không đưa secret vào `vercel.json` hay commit. `NEXT_PUBLIC_*` là công khai.
+Push `main` cũng trigger auto-deploy nhờ Git connection.
 
 ## Cấu hình
 

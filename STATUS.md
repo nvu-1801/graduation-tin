@@ -14,7 +14,9 @@ Workspace: `D:\backup\Graduation\Graduation-Tin`.
 - Mockup chụp thật bằng Chrome headless tại `docs/mockups/`.
 - MCP Supabase khai báo trong `opencode.json` (chưa OAuth).
 - CI GitHub Actions: typecheck + test + build.
-- Git: public repo **https://github.com/nvu-1801/graduation-tin**, branch `main`, commit `f489e4d`.
+- Git: public repo **https://github.com/nvu-1801/graduation-tin**, branch `main`.
+- Vercel: **https://graduation-tin.vercel.app** (production, đã kết nối GitHub repo để auto-deploy).
+- `NEXT_PUBLIC_SITE_URL` = production URL; env Supabase đã thêm cho Production.
 
 ## Kiểm chứng đã chạy (kết quả thật)
 
@@ -39,13 +41,18 @@ Workspace: `D:\backup\Graduation\Graduation-Tin`.
 | Secret key → `/auth/v1/admin/users` | 200 — key hợp lệ |
 | Supabase MCP `initialize` | 401 — cần OAuth access token/PAT, không dùng secret key |
 | **SQL engine check (PGlite/Postgres 17)** | **ALL SQL CHECKS PASS**: apply 4 migration + seed; idempotent retry; conflict; rollback; rate limit; grant_admin; RLS admin/user/anon |
-| Ảnh mockup | `docs/mockups/desktop-full.png`, `mobile-full.png`, envelope, event, rsvp, gallery, admin-login |
+| **Production home** | 200, HTML có tên/OG; CSS chunk 200 (35.239 bytes) |
+| **Production health** | 200; `database: "unreachable"` (chưa apply migration), `serviceKeyValid: true`, `siteUrl` đúng |
+| **Production calendar/qr/og** | lần lượt 200 (659 bytes ICS), 200 (1.814 bytes PNG), 200 (124.804 bytes PNG) |
+| **Production API** | GET `/api/rsvps` 405; POST hợp lệ 503 `DB_ERROR` (đúng vì chưa có bảng) |
+| **Production admin** | `/admin` 307 → `/admin/login`; login 200 |
+| Ảnh mockup | `docs/mockups/desktop-full.png`, `mobile-full.png`, envelope, event, rsvp, gallery, admin-login (chụp từ production) |
 
 ## Blocker còn lại
 
 1. **Database chưa áp migration.** Không có kênh chạy DDL trong phiên: MCP cần OAuth browser; Management API cần PAT `sbp_`; không có DB password. Cần dán `supabase/apply-all.sql` vào SQL Editor hoặc hoàn tất OAuth MCP.
-2. **Chưa deploy Vercel.** Máy không có Vercel CLI/token và chưa đăng nhập.
-3. **Vercel đang chờ đăng nhập.** CLI đã tạo device code; cần chủ tài khoản Vercel mở link xác nhận một lần. Sau đó có thể `vercel link` + `vercel --prod` tự động.
+2. **Vercel: đã deploy production.** Site public tại https://graduation-tin.vercel.app, đã nối GitHub `nvu-1801/graduation-tin` để auto-deploy khi push `main`. Còn cần domain riêng nếu muốn.
+3. **RSVP/admin chưa chạy dữ liệu thật** vì migration chưa apply; xem blocker 1.
 4. **Ảnh thật chưa có.** Đang dùng khung placeholder có nhãn; thay trong Admin.
 5. **Quota Codex** không xác minh được trong phiên (không có tool usage); không bịa phần trăm.
 
@@ -55,7 +62,7 @@ Workspace: `D:\backup\Graduation\Graduation-Tin`.
 2. Tạo Auth user admin → `cd web; npm run admin:add -- email`.
 3. `npm run dev`, kiểm tra `/api/health` và gửi thử RSVP/wish.
 4. Upload ảnh thật + điền trường/ngành/Maps nếu có.
-5. Import repo vào Vercel (Root Directory `web`): https://vercel.com/new/clone?repository-url=https://github.com/nvu-1801/graduation-tin&root-directory=web — thêm env Production/Preview, deploy.
+5. Site đã deploy: https://graduation-tin.vercel.app — sau khi apply DB, kiểm tra lại health và smoke test.
 6. Cập nhật `NEXT_PUBLIC_SITE_URL`, `ALLOWED_ORIGINS` bằng domain thật và rebuild.
 7. Chạy smoke test theo `docs/06-DEPLOY-VERCEL.md` rồi ghi URL/commit vào STATUS.
 

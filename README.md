@@ -3,9 +3,9 @@
 Website thiệp mời tốt nghiệp của **Nguyễn Trọng Tín**, concept **The Golden Chapter – Blue Elegance**.
 Workspace: `D:\backup\Graduation\Graduation-Tin`. Ngày lập: 03/12/2026.
 
-**Trạng thái 03/12/2026:** app Next.js đã được xây trong `web/`, build/typecheck/unit test pass.
-Database Supabase **chưa được áp migration**; chưa deploy Vercel.
-Repo public: **https://github.com/nvu-1801/graduation-tin**.
+**Trạng thái 03/12/2026:** site đã deploy production tại **https://graduation-tin.vercel.app**.
+App Next.js build/typecheck/unit test pass; repo public **https://github.com/nvu-1801/graduation-tin**.
+Database Supabase **chưa được áp migration** nên RSVP/admin chưa lưu dữ liệu thật.
 Chi tiết bằng chứng ở [STATUS.md](STATUS.md).
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/nvu-1801/graduation-tin&root-directory=web)
@@ -58,7 +58,7 @@ Hướng dẫn chi tiết: [docs/05-SUPABASE-MCP.md](docs/05-SUPABASE-MCP.md).
 - Trường/ngành, địa chỉ chi tiết, Google Maps URL (để trống và tự ẩn).
 - Nhạc nền có quyền sử dụng (control tự ẩn khi chưa có file).
 - Database migration chưa chạy trên Supabase; RSVP API hiện trả 503 đến khi chạy.
-- Vercel project/domain và Git remote chưa tạo trong phiên này (xem blocker ở STATUS).
+- Domain riêng (nếu muốn) và ảnh thật.
 
 ## Tài liệu
 
