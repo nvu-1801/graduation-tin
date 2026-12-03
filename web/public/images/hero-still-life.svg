@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Stationery still life in ivory, champagne and dusty blue">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf7ee"/>
+      <stop offset="0.55" stop-color="#f3ecdf"/>
+      <stop offset="1" stop-color="#e9dfcd"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf8"/>
+      <stop offset="1" stop-color="#f7f1e5"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e4d2ad"/>
+      <stop offset="0.5" stop-color="#c9ad7c"/>
+      <stop offset="1" stop-color="#e8d7b4"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b7cde0"/>
+      <stop offset="0.5" stop-color="#8fadc8"/>
+      <stop offset="1" stop-color="#c7d9e7"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.35" r="0.65">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.06"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#paper)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+
+  <!-- dusty blue silk -->
+  <path d="M-40 640 C 220 560 320 760 560 740 C 780 722 840 520 1010 540 C 1180 560 1270 700 1640 610 L 1640 940 L -40 940 Z" fill="url(#blue)" opacity="0.34"/>
+  <path d="M-40 700 C 240 640 340 820 590 800 C 810 782 900 640 1080 660 C 1260 680 1340 780 1640 720" fill="none" stroke="#7b9cba" stroke-width="2" opacity="0.28"/>
+
+  <!-- champagne ribbon -->
+  <path d="M-20 250 C 250 120 520 340 760 250 C 980 168 1090 70 1620 150" fill="none" stroke="url(#ribbon)" stroke-width="46" stroke-linecap="round" opacity="0.75"/>
+  <path d="M-20 250 C 250 120 520 340 760 250 C 980 168 1090 70 1620 150" fill="none" stroke="#fffaf0" stroke-width="7" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- soft shadow under card -->
+  <ellipse cx="800" cy="690" rx="430" ry="60" fill="#57616a" opacity="0.16" filter="url(#soft)"/>
+
+  <!-- stationery card -->
+  <g transform="rotate(-4 800 450)">
+    <rect x="505" y="165" width="590" height="600" rx="10" fill="url(#card)" stroke="#d8c39a" stroke-width="2"/>
+    <rect x="535" y="195" width="530" height="540" rx="6" fill="none" stroke="#d8c39a" stroke-width="1" opacity="0.8"/>
+    <path d="M800 240 l10 26 26 10 -26 10 -10 26 -10 -26 -26 -10 26 -10 z" fill="#d8c39a" opacity="0.55"/>
+  </g>
+
+  <!-- envelope / paper fold bottom right -->
+  <g transform="rotate(9 1270 700)">
+    <rect x="1060" y="560" width="420" height="260" rx="8" fill="#f8f2e6" stroke="#d8c39a" stroke-width="1.5" opacity="0.85"/>
+    <path d="M1060 580 L1270 720 L1480 580" fill="none" stroke="#cbb287" stroke-width="1.5" opacity="0.7"/>
+  </g>
+
+  <!-- flower line art bottom left -->
+  <g opacity="0.8" fill="none" stroke="#6f8fae" stroke-width="2">
+    <path d="M250 850 C 270 700 300 620 330 560"/>
+    <path d="M300 640 C 250 600 210 610 185 640 C 220 660 265 660 300 640"/>
+    <path d="M320 590 C 360 540 405 540 430 560 C 400 590 355 605 320 590"/>
+    <circle cx="330" cy="535" r="16" fill="#fdfaf3" stroke="#6f8fae"/>
+    <path d="M330 500 C 355 470 395 470 410 500 C 385 525 355 525 330 500"/>
+    <path d="M300 520 C 275 490 240 492 228 520 C 252 545 282 545 300 520"/>
+    <path d="M330 500 C 305 470 310 435 340 425 C 360 455 355 485 330 500"/>
+    <path d="M365 520 C 395 495 430 500 440 528 C 415 550 382 548 365 520"/>
+  </g>
+
+  <!-- tiny champagne dots -->
+  <g fill="#c9ad7c">
+    <circle cx="1120" cy="300" r="3" opacity="0.55"/>
+    <circle cx="1150" cy="330" r="2" opacity="0.4"/>
+    <circle cx="1090" cy="345" r="2.2" opacity="0.35"/>
+    <circle cx="480" cy="760" r="2.5" opacity="0.4"/>
+  </g>
+
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.55"/>
+</svg>

@@ -6,7 +6,7 @@ export default function Gallery({ items }: { items: GalleryItem[] }) {
     <section id="gallery" className="section">
       <div className="container">
         <div className="section-head" data-reveal>
-          <p className="eyebrow">Thư viện ảnh</p>
+          <p className="eyebrow">Moments to Remember · Thư viện ảnh</p>
           <h2 className="section-title">Những khoảnh khắc được giữ lại</h2>
           <p className="section-lede">
             {items.length > 0

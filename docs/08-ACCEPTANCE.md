@@ -76,3 +76,19 @@ Không báo app build pass khi mới chạy checker tài liệu.
 | Vercel preview/production | NOT RUN | Chưa có quyền |
 
 Không tick các ca NOT RUN. Sau khi apply migration, chạy lại các ca DB bằng publishable key/anon và admin JWT, không dùng SQL Editor (quyền postgres bỏ qua RLS).
+## Cập nhật sau khi apply DB · 03/12/2026
+
+| Ca | Kết quả | Ghi chú |
+| --- | --- | --- |
+| Apply 5 migration + seed | PASS | event_info published |
+| m_i_admin với admin@gmail.com | PASS (true) | allowlist UUID hoạt động |
+| Admin login + dashboard | PASS | h1 Tổng quan, 4 stat cards |
+| RSVP local | PASS 201 | row đọc được bằng admin; đã xóa row test |
+| RSVP production | PASS 201 | qua https://graduation-tin.vercel.app |
+| Anon đọc rsvps | PASS (401) | permission denied đúng |
+| Health local + production | PASS | database ok, publishedEvent true |
+| Storage bucket | PASS | graduation-public, public, 5MB |
+| PGlite SQL suite | PASS | 5 migration, idempotency, rollback, rate limit, RLS |
+| Gửi/duyệt wish thật | NOT RUN | dùng Admin → Lời chúc để test |
+| Upload ảnh thật | NOT RUN | dùng Admin → Hình ảnh |
+| Mobile/Safari thật | NOT RUN | chưa có thiết bị test |

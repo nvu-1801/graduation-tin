@@ -9,6 +9,7 @@ const files = [
   "supabase/migrations/20261203082400_security.sql",
   "supabase/migrations/20261203082500_intake.sql",
   "supabase/migrations/20261203082600_storage.sql",
+  "supabase/migrations/20261203100000_service_role_grants.sql",
 ];
 
 const db = new PGlite();

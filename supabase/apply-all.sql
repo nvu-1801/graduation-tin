@@ -1,6 +1,6 @@
 -- Graduation-Tin · Supabase apply-all
 -- Dán toàn bộ file này vào Supabase SQL Editor của project iruayxmbfxyvtvaainvc.
--- Bao gồm schema, RLS, intake RPC, Storage, seed và cấp admin cho admin@graduation-tin.vercel.app.
+-- Bao gồm schema, RLS, intake RPC, Storage, quyền service_role, seed và cấp admin cho admin@gmail.com.
 
 -- ============================================================
 -- FILE: supabase/migrations/20261203082300_init.sql
@@ -680,6 +680,21 @@ create policy graduation_public_admin_delete
 
 
 -- ============================================================
+-- FILE: supabase/migrations/20261203100000_service_role_grants.sql
+-- ============================================================
+-- 05 · Bổ sung quyền cho service_role sau khi revoke grants
+-- service_role là key server tin cậy, dùng cho intake RPC/script/admin tooling.
+-- Grant tường minh để không phụ thuộc default privileges hoặc role inheritance.
+
+grant usage on schema public to service_role;
+grant all privileges on all tables in schema public to service_role;
+grant all privileges on all sequences in schema public to service_role;
+grant all privileges on all functions in schema public to service_role;
+
+grant usage on schema storage to service_role;
+
+
+-- ============================================================
 -- FILE: supabase/seed.sql
 -- ============================================================
 -- Seed nội dung đã xác nhận. KHÔNG seed khách, RSVP, lời chúc hoặc ảnh giả.
@@ -690,6 +705,7 @@ insert into public.event_info (
   singleton_key,
   graduate_name,
   introduction,
+  quote,
   starts_at,
   timezone,
   venue_label,
@@ -703,6 +719,7 @@ values (
   'main',
   'Nguyễn Trọng Tín',
   'Mỗi chặng đường đều có những bài học và sự đồng hành đáng quý. Mình rất vui được chia sẻ cột mốc này cùng bạn.',
+  'Mỗi kết thúc chỉ là khởi đầu của một điều mới.',
   '2026-12-20T08:00:00+07:00',
   'Asia/Ho_Chi_Minh',
   'Trung tâm hội nghị',
@@ -712,24 +729,5 @@ values (
   true
 )
 on conflict (singleton_key) do nothing;
-
-
--- ============================================================
--- FILE: supabase/admin-bootstrap.sql
--- ============================================================
--- Cấp quyền admin cho Auth user đã tạo trong project này.
--- Chạy SAU apply-all.sql (hoặc sau migration security).
--- Không chứa mật khẩu; chỉ ánh xạ email -> UUID trong auth.users.
-
-insert into private.admin_members (user_id)
-select u.id
-from auth.users u
-where lower(u.email) = lower('admin@graduation-tin.vercel.app')
-limit 1
-on conflict (user_id) do nothing;
-
--- Nếu muốn cấp cho email khác, dùng:
---   cd web
---   npm run admin:add -- email@example.com
 
 

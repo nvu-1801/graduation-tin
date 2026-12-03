@@ -11,7 +11,7 @@ export const DEFAULT_EVENT: EventContent = {
   major: null,
   introduction:
     "Mỗi chặng đường đều có những bài học và sự đồng hành đáng quý. Mình rất vui được chia sẻ cột mốc này cùng bạn.",
-  quote: null,
+  quote: "Mỗi kết thúc chỉ là khởi đầu của một điều mới.",
   portraitUrl: null,
   startsAt: "2026-12-20T08:00:00+07:00",
   timezone: "Asia/Ho_Chi_Minh",

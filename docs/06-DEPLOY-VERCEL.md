@@ -3,7 +3,7 @@
 Trạng thái 03/12/2026: **đã deploy production** tại https://graduation-tin.vercel.app.
 Project `graduation-tin` (team `nguyen-vus-projects-0643d880`), Root Directory `web` (đã đặt qua CLI), đã kết nối GitHub `nvu-1801/graduation-tin`.
 Env Production đã có Supabase URL/key, EVENT_ID, INTAKE_HASH_SECRET, NEXT_PUBLIC_SITE_URL.
-Database chưa apply migration nên RSVP trả 503; xem docs/05.
+Database đã apply; RSVP production trả 201; admin login hoạt động.
 
 ## Deploy lại
 

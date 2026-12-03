@@ -1,7 +1,7 @@
 # Kế hoạch triển khai
 
-> Cập nhật 03/12/2026: app Next.js + admin + migrations đã được tạo; build/typecheck/test local pass.
-> Database chưa apply, chưa push/deploy. Bằng chứng và blocker ở [STATUS.md](STATUS.md).
+> Cập nhật 03/12/2026: app + admin + DB đã chạy thật; RSVP production 201; UI đã cập nhật theo Master Prompt.
+> Site: https://graduation-tin.vercel.app. Bằng chứng và việc còn lại ở [STATUS.md](STATUS.md).
 
 ## Cách tiếp cận
 
@@ -20,12 +20,12 @@ Dựng mockup desktop/mobile trước, sau đó hoàn thiện một luồng khá
 - [x] **2. Dựng mockup:** desktop 1440px, mobile 390px; ảnh chụp thật trong `docs/mockups/`.
 - [x] **3. Khởi tạo Next.js:** web/, scripts lint/typecheck/unit/build, lockfile; không copy backend SQLite.
 - [x] **4. Xây frontend:** tokens, responsive, envelope, countdown, gallery; placeholder có nhãn.
-- [ ] **5. Xây Supabase:** migrations/RLS/admin/Auth/Storage đã viết nhưng **chưa apply**; chưa test role matrix.
-- [~] **6. Nối luồng chính:** Route Handler + RPC + admin đã code; chờ DB để test thật.
-- [~] **7. Hoàn thiện:** hover/ICS/share/QR/SEO xong; còn ảnh, Maps, nhạc, photo scene WebGL.
-- [~] **8. Kiểm thử:** unit/build/HTTP local pass; còn DB/RLS/mobile thật.
-- [ ] **9. Deploy:** chưa có quyền Vercel.
-- [~] **10. Bàn giao:** STATUS/README/BACKLOG đã cập nhật; còn URL/commit deploy.
+- [x] **5. Xây Supabase:** 5 migration + seed đã apply; RLS/role matrix pass; admin membership hoạt động.
+- [x] **6. Nối luồng chính:** Route Handler + RPC + admin; RSVP thật 201 local + production.
+- [x] **7. Hoàn thiện:** hover/ICS/share/QR/SEO/UI Master Prompt xong; còn ảnh, Maps, nhạc, photo scene WebGL.
+- [~] **8. Kiểm thử:** unit/build/HTTP/DB/RSVP/admin pass; còn mobile thật, wish thật, upload ảnh.
+- [x] **9. Deploy:** production https://graduation-tin.vercel.app, auto-deploy từ GitHub.
+- [~] **10. Bàn giao:** STATUS/README/BACKLOG/docs/12 đã cập nhật; còn ảnh thật/nội dung.
 
 ## Ước lượng một người có AI hỗ trợ
 

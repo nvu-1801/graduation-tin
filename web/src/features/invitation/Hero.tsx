@@ -18,11 +18,14 @@ export default function Hero({
       <div className="container">
         <div className="hero__inner">
           <div className="hero__copy">
-            <p className="hero__kicker">The Graduation Invitation</p>
+            <p className="hero__kicker">You are warmly invited</p>
             <h1 className="hero__title">
               {event.graduateName}
               <em>Một chương mới bắt đầu</em>
             </h1>
+            <p className="hero__subtitle">
+              Graduation Celebration <span aria-hidden="true">·</span> Class of 2026
+            </p>
             <div className="hero__meta">
               <span>
                 {parts.day}.{parts.month}.{parts.year}
@@ -30,6 +33,10 @@ export default function Hero({
               <span>{time}</span>
               <span>{event.venueAddress ?? event.venueLabel}</span>
             </div>
+            <p className="hero__lede">
+              Một hành trình của ký ức, một khoảnh khắc biết ơn và khởi đầu của
+              điều mới.
+            </p>
             <div className="hero__actions">
               <a className="btn" href="#rsvp">
                 Xác nhận tham dự
@@ -53,19 +60,29 @@ export default function Hero({
                     style={{ objectFit: "cover" }}
                   />
                 ) : (
-                  <div className="hero__postcard-art">
-                    <span className="hero__postcard-monogram" aria-hidden="true">
-                      T
-                    </span>
-                    <span className="hero__postcard-script">The Golden Chapter</span>
-                    <span className="hero__postcard-sub">Blue Elegance · 2026</span>
-                  </div>
+                  <>
+                    <Image
+                      src="/images/hero-still-life.svg"
+                      alt=""
+                      fill
+                      priority
+                      sizes="(max-width: 900px) 92vw, 860px"
+                      style={{ objectFit: "cover" }}
+                    />
+                    <div className="hero__postcard-art hero__postcard-art--overlay">
+                      <span className="hero__postcard-monogram" aria-hidden="true">
+                        T
+                      </span>
+                      <span className="hero__postcard-script">The Golden Chapter</span>
+                      <span className="hero__postcard-sub">Blue Elegance · 2026</span>
+                    </div>
+                  </>
                 )}
                 <span className="hero__postcard-frame" aria-hidden="true" />
                 <span className="hero__postcard-label">
                   {heroImage
                     ? "Khoảnh khắc tốt nghiệp"
-                    : "Khung ảnh · cập nhật sau"}
+                    : "The Golden Chapter · Blue Elegance"}
                 </span>
               </div>
             </TiltCard>

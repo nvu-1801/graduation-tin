@@ -19,11 +19,11 @@ export default function EventSection({
     <section id="event" className="section">
       <div className="container">
         <div className="section-head" data-reveal>
-          <p className="eyebrow">Thông tin buổi lễ</p>
-          <h2 className="section-title">Hẹn gặp bạn trong ngày đặc biệt</h2>
+          <p className="eyebrow">The Celebration · Thông tin buổi lễ</p>
+          <h2 className="section-title">Cùng mình đón chào ngày đặc biệt</h2>
           <p className="section-lede">
-            Một buổi sáng tháng 12 tại Quy Nhơn. Dưới đây là thời gian và địa điểm
-            để bạn sắp xếp lịch.
+            Mình rất vui nếu bạn có thể cùng mình chia sẻ cột mốc này. Dưới đây là
+            thời gian và địa điểm để bạn sắp xếp lịch.
           </p>
         </div>
 
@@ -38,6 +38,7 @@ export default function EventSection({
                   <span className="ticket__year">{parts.year}</span>
                 </span>
               </div>
+              <p className="ticket__class">Graduation Celebration · Class of 2026</p>
               <p className="ticket__time">
                 <span aria-hidden="true">◷</span>
                 {time} · {parts.weekday}

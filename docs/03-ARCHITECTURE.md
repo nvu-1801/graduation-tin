@@ -39,7 +39,7 @@ Graduation-Tin/
     next.config.ts package.json vercel.json .env.example
 ~~~
 
-Đây là cấu trúc dự kiến, chưa phải app đã tạo.
+Đã tạo trong `web/` (03/12/2026). Cấu trúc dưới đây là hiện trạng, không còn là dự kiến.
 Server Components render nội dung/SEO; Client Components chỉ cho tương tác.
 Module secret phải import server-only; không serialize key/service client cho browser.
 Typecheck phải gồm Route Handlers/server, không chỉ component.

@@ -1,6 +1,6 @@
 # Schema và quyền Supabase
 
-Thiết kế dự kiến; **chưa có migration nào được áp dụng**. Một sự kiện, một chủ website.
+**Đã áp dụng 5 migration + seed** trên project `iruayxmbfxyvtvaainvc` (03/12/2026). Một sự kiện, một chủ website.
 UUID cho ID, timestamptz cho thời điểm, updated_at do server/trigger quản lý.
 
 ## Bảng

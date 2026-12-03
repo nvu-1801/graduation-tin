@@ -85,7 +85,7 @@ export default function IntroEnvelope({
       aria-label="Thiệp mời tốt nghiệp"
     >
       <div className="envelope-overlay__inner">
-        <p className="envelope-overlay__kicker">The Golden Chapter</p>
+        <p className="envelope-overlay__kicker">You are warmly invited</p>
         <p className="envelope-overlay__name">{graduateName}</p>
         <p className="envelope-overlay__date">{dateLabel}</p>
 

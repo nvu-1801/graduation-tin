@@ -14,11 +14,11 @@ export default function RsvpSection({
     <section id="rsvp" className="section">
       <div className="container">
         <div className="section-head" data-reveal>
-          <p className="eyebrow">RSVP &amp; lời chúc</p>
-          <h2 className="section-title">Cho Tín biết bạn có thể đến không</h2>
+          <p className="eyebrow">RSVP &amp; Wishes · Lời chúc</p>
+          <h2 className="section-title">Bạn sẽ cùng mình chứ?</h2>
           <p className="section-lede">
-            Phản hồi tham dự được giữ riêng tư. Lời chúc công khai sẽ chờ duyệt trước
-            khi xuất hiện trong sổ lưu bút.
+            Sự hiện diện của bạn sẽ làm ngày đặc biệt này ý nghĩa hơn. Phản hồi tham
+            dự được giữ riêng tư; lời chúc công khai sẽ chờ duyệt.
           </p>
         </div>
 

@@ -7,7 +7,7 @@ export default function Journey({ items }: { items: JourneyItem[] }) {
     <section id="journey" className="section">
       <div className="container">
         <div className="section-head" data-reveal>
-          <p className="eyebrow">Hành trình</p>
+          <p className="eyebrow">The Journey · Hành trình</p>
           <h2 className="section-title">Những mốc đáng nhớ</h2>
           <p className="section-lede">
             Một vài dấu mốc trên chặng đường vừa qua, được cập nhật bởi chủ thiệp.

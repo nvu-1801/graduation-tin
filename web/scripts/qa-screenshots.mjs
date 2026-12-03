@@ -64,7 +64,7 @@ try {
     path: path.join(outDir, "desktop-hero.png"),
     fullPage: false,
   });
-  await shootSections(desktop, "desktop", ["about", "event", "gallery", "rsvp"]);
+  await shootSections(desktop, "desktop", ["about", "event", "gallery", "rsvp", "thanks"]);
 
   const mobile = await browser.newPage({
     viewport: { width: 390, height: 844 },
@@ -87,6 +87,14 @@ try {
     fullPage: false,
   });
   await shootSections(mobile, "mobile", ["event", "rsvp"]);
+
+  await mobile.locator(".nav-toggle").click();
+  await mobile.waitForTimeout(250);
+  await mobile.screenshot({
+    path: path.join(outDir, "mobile-menu.png"),
+    fullPage: false,
+  });
+  await mobile.locator(".nav-toggle").click();
 
   const admin = await browser.newPage({
     viewport: { width: 1440, height: 900 },

@@ -4,8 +4,8 @@ Website thiệp mời tốt nghiệp của **Nguyễn Trọng Tín**, concept **
 Workspace: `D:\backup\Graduation\Graduation-Tin`. Ngày lập: 03/12/2026.
 
 **Trạng thái 03/12/2026:** site đã deploy production tại **https://graduation-tin.vercel.app**.
-App Next.js build/typecheck/unit test pass; repo public **https://github.com/nvu-1801/graduation-tin**.
-Database Supabase **chưa được áp migration** nên RSVP/admin chưa lưu dữ liệu thật.
+Supabase đã apply migration; RSVP và admin đã chạy thật. Repo public **https://github.com/nvu-1801/graduation-tin**.
+Ảnh thật và trường/ngành/Maps vẫn đang chờ bổ sung trong Admin.
 Chi tiết bằng chứng ở [STATUS.md](STATUS.md).
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/nvu-1801/graduation-tin&root-directory=web)
@@ -33,12 +33,13 @@ npm start -- --port 3055
 
 ## Việc cần làm để chạy dữ liệu thật
 
-1. Mở Supabase project `iruayxmbfxyvtvaainvc` → SQL Editor.
-2. Dán toàn bộ [supabase/apply-all.sql](supabase/apply-all.sql) và chạy.
-3. Tạo user admin trong Authentication.
-4. Trong `web/`: `npm run admin:add -- email@example.com`.
-5. Kiểm tra `http://localhost:3000/api/health` → `database: "ok"`, `publishedEvent: true`, `serviceKeyValid: true`.
-6. Đăng nhập admin, thay ảnh/nội dung thật.
+Database đã được apply và admin đã hoạt động. Việc còn lại:
+
+1. Đăng nhập https://graduation-tin.vercel.app/admin/login.
+2. Upload ảnh chân dung/gallery, điền trường/ngành/Maps nếu có.
+3. Duyệt lời chúc và kiểm tra RSVP trong dashboard.
+
+Nếu dựng lại project mới: chạy [supabase/apply-all.sql](supabase/apply-all.sql), tạo Auth user, rồi `npm run admin:add -- email`.
 
 Hướng dẫn chi tiết: [docs/05-SUPABASE-MCP.md](docs/05-SUPABASE-MCP.md).
 
@@ -48,7 +49,9 @@ Hướng dẫn chi tiết: [docs/05-SUPABASE-MCP.md](docs/05-SUPABASE-MCP.md).
 - Phong bì mở 3D bằng CSS, tilt card theo pointer, reduced-motion fallback, ảnh placeholder có nhãn.
 - Form RSVP + lời chúc gọi Route Handler, validate, idempotency, rate limit, transaction qua RPC Supabase.
 - Admin: đăng nhập Supabase Auth + allowlist UUID; xem/thống kê RSVP; duyệt/xóa lời chúc; sửa event_info; upload/thay/xóa ảnh; quản lý mốc hành trình.
-- Supabase: 4 migration (schema, RLS/helper, intake RPC, Storage), seed nội dung thật, file `apply-all.sql`.
+- Supabase: 5 migration (schema, RLS/helper, intake RPC, Storage, service_role), seed nội dung thật, file `apply-all.sql`.
+- Database đã apply; admin `admin@gmail.com` và RSVP end-to-end đã chạy thật.
+- UI cập nhật theo Master Prompt: Cormorant, hero still-life SVG, About quote/Class of 2026, Thank You navy, mobile menu, active nav.
 - ICS, QR, OG image, JSON-LD, sitemap metadata cơ bản.
 - Mockup chụp thật ở [docs/mockups](docs/mockups).
 
@@ -57,8 +60,7 @@ Hướng dẫn chi tiết: [docs/05-SUPABASE-MCP.md](docs/05-SUPABASE-MCP.md).
 - Ảnh thật của Tín (đang là khung placeholder có nhãn; thay trong Admin → Hình ảnh/Nội dung).
 - Trường/ngành, địa chỉ chi tiết, Google Maps URL (để trống và tự ẩn).
 - Nhạc nền có quyền sử dụng (control tự ẩn khi chưa có file).
-- Database migration chưa chạy trên Supabase; RSVP API hiện trả 503 đến khi chạy.
-- Domain riêng (nếu muốn) và ảnh thật.
+- Domain riêng (tùy chọn).
 
 ## Tài liệu
 
@@ -76,6 +78,7 @@ Hướng dẫn chi tiết: [docs/05-SUPABASE-MCP.md](docs/05-SUPABASE-MCP.md).
 | [docs/08-ACCEPTANCE.md](docs/08-ACCEPTANCE.md) | Kiểm thử và kết quả đã chạy |
 | [docs/10-REFERENCE-REUSE.md](docs/10-REFERENCE-REUSE.md) | Component tham khảo/thay thế |
 | [docs/11-MOTION.md](docs/11-MOTION.md) | Hover 3D, WebGL và fallback |
+| [docs/12-MASTER-PROMPT-ALIGNMENT.md](docs/12-MASTER-PROMPT-ALIGNMENT.md) | Đối chiếu Master Prompt và UI update |
 | [web/README.md](web/README.md) | Lệnh dev/build/admin/deploy |
 
 Toolkit gốc vẫn ở `toolkit/`; chạy `node .\toolkit\check-toolkit.mjs` để kiểm tài liệu.

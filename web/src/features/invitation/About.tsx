@@ -38,15 +38,25 @@ export default function About({ event }: { event: EventContent }) {
             </div>
           </div>
 
-          <div className="about-copy" data-reveal style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
-            <p className="eyebrow">Về người tốt nghiệp</p>
-            <h3 style={{ marginTop: 14 }}>{event.graduateName}</h3>
-            {degree ? <p className="about-degree">{degree}</p> : null}
-            <p>
+          <div
+            className="about-copy"
+            data-reveal
+            style={{ "--reveal-delay": "120ms" } as React.CSSProperties}
+          >
+            <p className="eyebrow">The Graduate · Về người tốt nghiệp</p>
+            <h2 className="about-copy__title">Một hành trình đáng để kỷ niệm</h2>
+            <p className="about-name">{event.graduateName}</p>
+            <p className={`about-degree${degree ? "" : " is-placeholder"}`}>
+              {degree || "Trường & ngành · đang cập nhật"}
+            </p>
+            <p className="about-class">Class of 2026</p>
+            <p className="about-intro">
               {event.introduction ??
                 "Mỗi chặng đường đều có những bài học và sự đồng hành đáng quý. Mình rất vui được chia sẻ cột mốc này cùng bạn."}
             </p>
-            {event.quote ? <blockquote className="about-quote">{event.quote}</blockquote> : null}
+            {event.quote ? (
+              <blockquote className="about-quote">{event.quote}</blockquote>
+            ) : null}
             <div style={{ marginTop: 28, display: "flex", gap: 12, flexWrap: "wrap" }}>
               <a className="btn" href="#event">
                 Xem thông tin buổi lễ

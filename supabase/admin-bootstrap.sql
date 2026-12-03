@@ -5,7 +5,7 @@
 insert into private.admin_members (user_id)
 select u.id
 from auth.users u
-where lower(u.email) = lower('admin@graduation-tin.vercel.app')
+where lower(u.email) = lower('admin@gmail.com')
 limit 1
 on conflict (user_id) do nothing;
 

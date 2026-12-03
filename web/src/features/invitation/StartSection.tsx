@@ -10,7 +10,7 @@ export default function StartSection({ event }: { event: EventContent }) {
       <div className="container">
         <div className="start-band" data-reveal>
           <p className="eyebrow" style={{ color: "rgba(216,195,154,0.92)", justifyContent: "center" }}>
-            Giờ bắt đầu
+            The Celebration Begins · Giờ bắt đầu
           </p>
           <p className="start-band__time">{time}</p>
           <p className="start-band__date">
