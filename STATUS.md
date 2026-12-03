@@ -17,6 +17,7 @@ Workspace: `D:\backup\Graduation\Graduation-Tin`.
 - Git: public repo **https://github.com/nvu-1801/graduation-tin**, branch `main`.
 - Vercel: **https://graduation-tin.vercel.app** (production, đã kết nối GitHub repo để auto-deploy).
 - Vercel project `graduation-tin`, team `nguyen-vus-projects-0643d880`, Root Directory `web`; env Production đã thêm.
+- Auth user admin `admin@graduation-tin.vercel.app` đã tạo (email confirmed). Quyền admin nằm ở cuối `supabase/apply-all.sql`; chưa có hiệu lực đến khi apply DB.
 - `NEXT_PUBLIC_SITE_URL` = production URL.
 
 ## Kiểm chứng đã chạy (kết quả thật)

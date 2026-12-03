@@ -56,6 +56,10 @@ Hoặc chạy lần lượt:
 
 ## Cấp admin
 
+Auth user `admin@graduation-tin.vercel.app` đã được tạo sẵn trong project này (email đã xác nhận). `apply-all.sql` đã bao gồm bước cuối cấp UUID của user này vào `private.admin_members`.
+
+Nếu muốn dùng email khác:
+
 1. Supabase → Authentication → Users → tạo user email/password.
 2. Trong `web/`:
 

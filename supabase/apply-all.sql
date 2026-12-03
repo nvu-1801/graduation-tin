@@ -1,6 +1,6 @@
 -- Graduation-Tin · Supabase apply-all
 -- Dán toàn bộ file này vào Supabase SQL Editor của project iruayxmbfxyvtvaainvc.
--- Sau khi chạy: tạo Auth user admin, chạy npm run admin:add -- email, rồi kiểm tra /api/health.
+-- Bao gồm schema, RLS, intake RPC, Storage, seed và cấp admin cho admin@graduation-tin.vercel.app.
 
 -- ============================================================
 -- FILE: supabase/migrations/20261203082300_init.sql
@@ -712,5 +712,24 @@ values (
   true
 )
 on conflict (singleton_key) do nothing;
+
+
+-- ============================================================
+-- FILE: supabase/admin-bootstrap.sql
+-- ============================================================
+-- Cấp quyền admin cho Auth user đã tạo trong project này.
+-- Chạy SAU apply-all.sql (hoặc sau migration security).
+-- Không chứa mật khẩu; chỉ ánh xạ email -> UUID trong auth.users.
+
+insert into private.admin_members (user_id)
+select u.id
+from auth.users u
+where lower(u.email) = lower('admin@graduation-tin.vercel.app')
+limit 1
+on conflict (user_id) do nothing;
+
+-- Nếu muốn cấp cho email khác, dùng:
+--   cd web
+--   npm run admin:add -- email@example.com
 
 
