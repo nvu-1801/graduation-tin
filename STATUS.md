@@ -14,7 +14,7 @@ Workspace: `D:\backup\Graduation\Graduation-Tin`.
 - Mockup chụp thật bằng Chrome headless tại `docs/mockups/`.
 - MCP Supabase khai báo trong `opencode.json` (chưa OAuth).
 - CI GitHub Actions: typecheck + test + build.
-- Git: public repo **https://github.com/vupn-sdt-ai/graduation-tin**, branch `main`, commit `0fd5a13`.
+- Git: public repo **https://github.com/nvu-1801/graduation-tin**, branch `main`, commit `f489e4d`.
 
 ## Kiểm chứng đã chạy (kết quả thật)
 
@@ -45,7 +45,7 @@ Workspace: `D:\backup\Graduation\Graduation-Tin`.
 
 1. **Database chưa áp migration.** Không có kênh chạy DDL trong phiên: MCP cần OAuth browser; Management API cần PAT `sbp_`; không có DB password. Cần dán `supabase/apply-all.sql` vào SQL Editor hoặc hoàn tất OAuth MCP.
 2. **Chưa deploy Vercel.** Máy không có Vercel CLI/token và chưa đăng nhập.
-3. **Repo đã push nhưng khác tài khoản yêu cầu.** `gh` đang đăng nhập `vupn-sdt-ai`; tài khoản `nvu-1801` (không phải `ncu-1801`) có token invalid. Repo public đã tạo dưới `vupn-sdt-ai`. Cần `gh auth login -h github.com -u nvu-1801` rồi transfer hoặc đổi remote nếu muốn đúng account.
+3. **Vercel đang chờ đăng nhập.** CLI đã tạo device code; cần chủ tài khoản Vercel mở link xác nhận một lần. Sau đó có thể `vercel link` + `vercel --prod` tự động.
 4. **Ảnh thật chưa có.** Đang dùng khung placeholder có nhãn; thay trong Admin.
 5. **Quota Codex** không xác minh được trong phiên (không có tool usage); không bịa phần trăm.
 
@@ -55,7 +55,7 @@ Workspace: `D:\backup\Graduation\Graduation-Tin`.
 2. Tạo Auth user admin → `cd web; npm run admin:add -- email`.
 3. `npm run dev`, kiểm tra `/api/health` và gửi thử RSVP/wish.
 4. Upload ảnh thật + điền trường/ngành/Maps nếu có.
-5. Import repo vào Vercel (Root Directory `web`): https://vercel.com/new/clone?repository-url=https://github.com/vupn-sdt-ai/graduation-tin&root-directory=web — thêm env Production/Preview, deploy.
+5. Import repo vào Vercel (Root Directory `web`): https://vercel.com/new/clone?repository-url=https://github.com/nvu-1801/graduation-tin&root-directory=web — thêm env Production/Preview, deploy.
 6. Cập nhật `NEXT_PUBLIC_SITE_URL`, `ALLOWED_ORIGINS` bằng domain thật và rebuild.
 7. Chạy smoke test theo `docs/06-DEPLOY-VERCEL.md` rồi ghi URL/commit vào STATUS.
 
