@@ -16,7 +16,8 @@ Workspace: `D:\backup\Graduation\Graduation-Tin`.
 - CI GitHub Actions: typecheck + test + build.
 - Git: public repo **https://github.com/nvu-1801/graduation-tin**, branch `main`.
 - Vercel: **https://graduation-tin.vercel.app** (production, đã kết nối GitHub repo để auto-deploy).
-- `NEXT_PUBLIC_SITE_URL` = production URL; env Supabase đã thêm cho Production.
+- Vercel project `graduation-tin`, team `nguyen-vus-projects-0643d880`, Root Directory `web`; env Production đã thêm.
+- `NEXT_PUBLIC_SITE_URL` = production URL.
 
 ## Kiểm chứng đã chạy (kết quả thật)
 
@@ -69,6 +70,7 @@ Workspace: `D:\backup\Graduation\Graduation-Tin`.
 ## Ghi chú an toàn
 
 - Đã sửa `date_trunc('10 minutes')` → `date_bin('10 minutes', …)` sau khi PGlite phát hiện lỗi; đã chạy lại toàn bộ check.
+- Lần auto-deploy đầu từ Git lỗi vì Root Directory mặc định là repo root; đã đặt `vercel project update --root-directory web`.
 - `.env` và `web/.env.local` đã nằm trong `.gitignore`; không commit secret.
 - Public chỉ đọc dữ liệu published/approved; RSVP chỉ admin.
 - Intake RPC chỉ `service_role` EXECUTE; web gọi qua Route Handler.
