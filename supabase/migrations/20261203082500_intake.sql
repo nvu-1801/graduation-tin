@@ -92,7 +92,7 @@ begin
 
   -- Fixed-window quota dùng chung cho RSVP và wish: 5 lần / 10 phút / nguồn.
   insert into private.intake_limits (source_hash, bucket_start, counter)
-  values (v_source, date_trunc('10 minutes', now()), 1)
+  values (v_source, date_bin('10 minutes', now(), timestamptz '2000-01-01 00:00:00+00'), 1)
   on conflict (source_hash, bucket_start)
     do update set counter = private.intake_limits.counter + 1
   returning counter into v_counter;
@@ -218,7 +218,7 @@ begin
   end if;
 
   insert into private.intake_limits (source_hash, bucket_start, counter)
-  values (v_source, date_trunc('10 minutes', now()), 1)
+  values (v_source, date_bin('10 minutes', now(), timestamptz '2000-01-01 00:00:00+00'), 1)
   on conflict (source_hash, bucket_start)
     do update set counter = private.intake_limits.counter + 1
   returning counter into v_counter;

@@ -12,8 +12,8 @@ Trạng thái chỉ được tick khi có bằng chứng thật; chi tiết ở 
 | T04 | P0 | Tokens/layout/envelope | ✅ | Blue Elegance, phong bì CSS 3D |
 | T05 | P0 | Event/countdown | ✅ | Unit test timezone/UTC pass |
 | T06 | P0 | Kết nối Supabase dev/MCP | 🟡 | Key publishable/secret hoạt động; MCP đã khai báo, chưa OAuth |
-| T07 | P0 | Migrations/RLS/Auth/admin membership | 🟡 | SQL viết xong, **chưa apply**; chưa test role matrix |
-| T08 | P0 | RPC transaction/idempotency/quota | 🟡 | SQL viết xong, chưa chạy trên DB |
+| T07 | P0 | Migrations/RLS/Auth/admin membership | 🟡 | SQL viết xong, RLS matrix pass trên PGlite; **chưa apply Supabase thật** |
+| T08 | P0 | RPC transaction/idempotency/quota | 🟡 | Pass PGlite (retry/conflict/rollback/rate limit); chưa chạy Supabase thật |
 | T09 | P0 | Form RSVP + Route Handler | 🟡 | UI/API/build OK; POST trả 503 do DB trống |
 | T10 | P0 | Login/admin RSVP/stats | 🟡 | UI/action xong; chưa đăng nhập được vì DB |
 | T11 | P0 | Guestbook consent/moderation | 🟡 | UI/action xong; chưa test DB |
@@ -32,7 +32,7 @@ Trạng thái chỉ được tick khi có bằng chứng thật; chi tiết ở 
 - [x] Mockup desktop/mobile (xem `docs/mockups/`).
 - [x] App frontend + admin UI + Route Handler + SQL migrations.
 - [x] Typecheck, unit test, production build, HTTP smoke test local.
-- [ ] Apply migration + test RLS/RSVP/wish trên Supabase.
+- [ ] Apply migration + test RLS/RSVP/wish trên Supabase thật (RLS/RPC đã pass PGlite).
 - [ ] Ảnh thật và nội dung còn thiếu.
 - [ ] Push Git + deploy Vercel.
 

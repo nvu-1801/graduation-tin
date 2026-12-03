@@ -4,8 +4,11 @@ Website thiệp mời tốt nghiệp của **Nguyễn Trọng Tín**, concept **
 Workspace: `D:\backup\Graduation\Graduation-Tin`. Ngày lập: 03/12/2026.
 
 **Trạng thái 03/12/2026:** app Next.js đã được xây trong `web/`, build/typecheck/unit test pass.
-Database Supabase **chưa được áp migration**; chưa deploy Vercel và chưa push Git trong phiên này.
+Database Supabase **chưa được áp migration**; chưa deploy Vercel.
+Repo public: **https://github.com/vupn-sdt-ai/graduation-tin**.
 Chi tiết bằng chứng ở [STATUS.md](STATUS.md).
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/vupn-sdt-ai/graduation-tin&root-directory=web)
 
 ## Chạy nhanh
 
