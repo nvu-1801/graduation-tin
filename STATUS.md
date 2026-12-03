@@ -16,8 +16,9 @@ Workspace: `D:\backup\Graduation\Graduation-Tin`.
 - ICS, QR, OG image, JSON-LD, health check.
 - MCP Supabase khai báo trong `opencode.json` (chưa OAuth).
 - CI GitHub Actions: typecheck + test + build.
-- Git public: **https://github.com/nvu-1801/graduation-tin** · branch `main`.
+- Git public: **https://github.com/nvu-1801/graduation-tin** · branch `main` · commit UI `c6e242d`.
 - Vercel production: **https://graduation-tin.vercel.app** · project `graduation-tin` · Root Directory `web` · auto-deploy từ `main`.
+- Deployment UI mới: `graduation-4oe8muumv…` Ready ~48s; production health ok, HTML có quote/thanks-band/hero SVG.
 - `NEXT_PUBLIC_SITE_URL` = production URL; env Supabase đã cấu hình Production.
 
 ## Kiểm chứng đã chạy
@@ -40,7 +41,8 @@ Workspace: `D:\backup\Graduation\Graduation-Tin`.
 | `GET /api/qr` | 200 PNG |
 | `GET /opengraph-image` | 200 PNG |
 | `/admin` khi chưa login | 307 → `/admin/login` |
-| Vercel auto-deploy | Ready sau ~52s; alias production 200 |
+| Vercel auto-deploy | Ready sau ~48s; alias production 200; HTML có quote + thanks-band + hero SVG |
+| Admin login production | PASS, vào `/admin`, h1 “Tổng quan”, 4 stat cards |
 | Ảnh mockup | `docs/mockups/` gồm desktop/mobile/event/rsvp/gallery/admin-login/admin-dashboard |
 
 ## Còn lại / khuyến nghị
