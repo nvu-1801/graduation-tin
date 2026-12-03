@@ -47,6 +47,7 @@ Workspace: `D:\backup\Graduation\Graduation-Tin`.
 | **Production calendar/qr/og** | lần lượt 200 (659 bytes ICS), 200 (1.814 bytes PNG), 200 (124.804 bytes PNG) |
 | **Production API** | GET `/api/rsvps` 405; POST hợp lệ 503 `DB_ERROR` (đúng vì chưa có bảng) |
 | **Production admin** | `/admin` 307 → `/admin/login`; login 200 |
+| **Vercel auto-deploy từ GitHub** | PASS: deployment `graduation-daoa8vjmb…` Ready sau 52s, production alias 200 (sau khi đặt Root Directory `web`) |
 | Ảnh mockup | `docs/mockups/desktop-full.png`, `mobile-full.png`, envelope, event, rsvp, gallery, admin-login (chụp từ production) |
 
 ## Blocker còn lại
@@ -63,9 +64,8 @@ Workspace: `D:\backup\Graduation\Graduation-Tin`.
 2. Tạo Auth user admin → `cd web; npm run admin:add -- email`.
 3. `npm run dev`, kiểm tra `/api/health` và gửi thử RSVP/wish.
 4. Upload ảnh thật + điền trường/ngành/Maps nếu có.
-5. Site đã deploy: https://graduation-tin.vercel.app — sau khi apply DB, kiểm tra lại health và smoke test.
-6. Cập nhật `NEXT_PUBLIC_SITE_URL`, `ALLOWED_ORIGINS` bằng domain thật và rebuild.
-7. Chạy smoke test theo `docs/06-DEPLOY-VERCEL.md` rồi ghi URL/commit vào STATUS.
+5. Site đã deploy: https://graduation-tin.vercel.app — sau khi apply DB, kiểm tra lại health và smoke test production.
+6. (Tùy chọn) gắn domain riêng, cập nhật `NEXT_PUBLIC_SITE_URL`/`ALLOWED_ORIGINS` và redeploy.
 
 ## Ghi chú an toàn
 
