@@ -1,0 +1,21 @@
+{
+  "readOn": "2026-12-03",
+  "sources": [
+    {
+      "repository": "https://github.com/nvu-1801/ui-motion-skills",
+      "branch": "main",
+      "commit": "48377973bd111a14f1fd5542bfecea1cf48ba5d1",
+      "packagedSkills": [
+        "ui-design",
+        "scroll-storytelling",
+        "web-3d-scenes"
+      ]
+    },
+    {
+      "repository": "https://github.com/nvu-1801/phan-nguyen-vu-graduation-2026",
+      "branch": "main",
+      "commit": "7bc08bd648762836cd77da92b314cc456c1df35f",
+      "use": "Read source for plan only. App code, original photos, payment QR and personal data not packaged."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+node_modules/
+.next/
+out/
+dist/
+.vercel/
+.env
+.env.*
+!.env.example
+*.local
+coverage/
+playwright-report/
+test-results/
+.quality/
+supabase/.temp/
+supabase/.branches/
+.DS_Store
+Thumbs.db
+
+# TypeScript incremental build
+*.tsbuildinfo

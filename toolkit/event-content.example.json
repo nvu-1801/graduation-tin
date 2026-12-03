@@ -1,0 +1,34 @@
+{
+  "purpose": "Fixture mockup/dev, chưa lưu Supabase",
+  "graduate": {
+    "name": "Nguyễn Trọng Tín",
+    "university": null,
+    "major": null,
+    "portraitPath": null,
+    "introduction": null,
+    "quote": null
+  },
+  "event": {
+    "id": null,
+    "startsAt": "2026-12-20T08:00:00+07:00",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "endsAt": null,
+    "venueLabel": "Trung tâm hội nghị",
+    "localityLabel": "Quy Nhơn, Bình Định",
+    "venueAddress": null,
+    "mapsUrl": null,
+    "maxCompanions": 5,
+    "rsvpOpen": true,
+    "rsvpDeadline": null
+  },
+  "assumptionsToConfirm": [
+    "Tiếng Việt chính",
+    "Khách tự nhập tên",
+    "Tối đa 5 người đi cùng"
+  ],
+  "publicSiteUrl": null,
+  "musicPath": null,
+  "journey": [],
+  "gallery": [],
+  "wishes": []
+}

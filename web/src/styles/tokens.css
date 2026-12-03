@@ -1,0 +1,54 @@
+:root {
+  /* Blue Elegance palette */
+  --ivory: #f7f3ea;
+  --ivory-deep: #efe8da;
+  --champagne: #d8c39a;
+  --champagne-deep: #b89c69;
+  --soft-blue: #9bb9d3;
+  --dusty-blue: #54799b;
+  --navy: #263d56;
+  --navy-deep: #1a2c40;
+  --white: #ffffff;
+
+  /* Functional tokens kept inside the same family */
+  --ink: var(--navy);
+  --ink-soft: #45617c;
+  --ink-muted: #5f7185;
+  --line: rgba(38, 61, 86, 0.14);
+  --line-strong: rgba(38, 61, 86, 0.26);
+  --error: #8d2f3b;
+  --error-soft: #f7e8e8;
+  --success: #24614b;
+  --success-soft: #e8f2ec;
+
+  /* Type */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-26: 104px;
+
+  /* Layout */
+  --container: 1120px;
+  --gutter: 20px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-soft: 0 18px 50px -28px rgba(26, 44, 64, 0.45);
+  --shadow-card: 0 30px 70px -40px rgba(26, 44, 64, 0.55);
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+  }
+}

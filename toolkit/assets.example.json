@@ -1,0 +1,41 @@
+{
+  "purpose": "Asset cần chuẩn bị, chưa tạo ảnh/nhạc",
+  "assets": [
+    {
+      "id": "portrait",
+      "size": "1200x1500",
+      "path": null,
+      "alt": null,
+      "source": null,
+      "rights": null,
+      "status": "missing"
+    },
+    {
+      "id": "hero-decoration",
+      "size": "1600x1000",
+      "path": null,
+      "rights": null,
+      "status": "planned"
+    },
+    {
+      "id": "gallery",
+      "size": "1200-1600px cạnh dài",
+      "items": [],
+      "status": "missing"
+    },
+    {
+      "id": "og-card",
+      "size": "1200x630",
+      "path": null,
+      "rights": null,
+      "status": "planned"
+    },
+    {
+      "id": "music",
+      "path": null,
+      "source": null,
+      "rights": null,
+      "status": "optional"
+    }
+  ]
+}
