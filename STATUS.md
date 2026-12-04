@@ -9,6 +9,7 @@ Workspace: `D:\backup\Graduation\Graduation-Tin`.
 - 8 section, envelope, countdown, gallery lightbox, tilt 3D, reduced-motion fallback.
 - UI cập nhật theo Master Prompt: hero editorial, About có heading/quote/Class of 2026, Thank You nền navy, mobile menu, active nav, paper texture, hero still-life SVG.
 - Envelope UX round 2: click/Enter/Space mở, fade tên/ngày khi mở, card không đè tiêu đề, liner/band/hint, mobile ẩn note bị cắt, focus chuyển vào `#main`.
+- Soft UI round 3: shadow/radius mềm, nền radial nhẹ, 3D hover hero/About/gallery/ticket, envelope hover; mobile ẩn dock, form 1 cột ≤420, giảm spacing.
 - Form RSVP/lời chúc + Route Handler validate/idempotency/rate limit; RPC transaction.
 - Admin: đăng nhập Supabase Auth, allowlist UUID, thống kê RSVP, duyệt lời chúc, sửa nội dung, upload/thay/xóa ảnh, quản lý hành trình.
 - **Database đã apply** (5 migration + seed): bảng, RLS, intake RPC, Storage bucket, quyền service_role.
@@ -47,6 +48,9 @@ Workspace: `D:\backup\Graduation\Graduation-Tin`.
 | Envelope click-to-open | PASS: click `.envelope-stage` → overlay count 0 sau ~950ms; focus vào `#main` |
 | Envelope production | PASS: overlay 1 → 0, `is-opening` xuất hiện, focus `main` |
 | Envelope opening layout | PASS: ảnh `desktop-envelope-opening.png`, `mobile-envelope-opening.png`; tên/ngày fade, card không đè |
+| 3D hover hero | PASS: hover postcard → `matrix3d` có rotate/lift; ảnh `desktop-hero-hover.png` |
+| 3D hover ticket | PASS: hover ticket → `matrix3d` có rotate/lift; ảnh `desktop-event-hover.png` |
+| Mobile responsive | PASS: dock ẩn, choice 1 cột ≤420, spacing/countdown/QR gọn; ảnh `mobile-full.png`, `mobile-rsvp.png` |
 | Ảnh mockup | `docs/mockups/` gồm desktop/mobile/event/rsvp/gallery/admin-login/admin-dashboard |
 
 ## Còn lại / khuyến nghị

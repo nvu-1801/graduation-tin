@@ -82,6 +82,34 @@ try {
   });
   await shootSections(desktop, "desktop", ["about", "event", "gallery", "rsvp", "thanks"]);
 
+  await desktop.locator(".ticket").hover({ position: { x: 100, y: 80 } });
+  await desktop.waitForTimeout(380);
+  const ticketTransform = await desktop
+    .locator(".ticket")
+    .evaluate((el) => getComputedStyle(el.closest(".tilt")).transform);
+  console.log("ticket tilt transform:", ticketTransform);
+  await desktop.screenshot({
+    path: path.join(outDir, "desktop-event-hover.png"),
+    fullPage: false,
+  });
+
+  const hover = await browser.newPage({
+    viewport: { width: 1440, height: 1400 },
+    deviceScaleFactor: 1,
+  });
+  await openInvitation(hover);
+  await hover.locator(".hero__postcard").hover({ position: { x: 120, y: 120 } });
+  await hover.waitForTimeout(420);
+  const tiltTransform = await hover
+    .locator(".hero__postcard")
+    .evaluate((el) => getComputedStyle(el.parentElement).transform);
+  console.log("hero tilt transform:", tiltTransform);
+  await hover.screenshot({
+    path: path.join(outDir, "desktop-hero-hover.png"),
+    fullPage: false,
+  });
+  await hover.close();
+
   const mobile = await browser.newPage({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,

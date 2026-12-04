@@ -28,6 +28,7 @@ Trạng thái chỉ được tick khi có bằng chứng thật; chi tiết ở 
 | T20 | P0 | Production + vận hành | ✅* | https://graduation-tin.vercel.app; auto-deploy; DB live |
 | T21 | P1 | UI update theo Master Prompt | ✅ | Cormorant, hero SVG, About, Thank You navy, mobile nav, texture |
 | T22 | P1 | Fix envelope UX + click-to-open | ✅ | Fade text khi mở, card không đè title, stage click/Enter/Space, liner/band/hint |
+| T23 | P1 | Soft UI + 3D hover + mobile | ✅ | Shadow/radius mềm, tilt hero/ticket/gallery, dock mobile ẩn, form 1 cột ≤420 |
 
 ## Hiện tại
 

@@ -24,7 +24,8 @@ Playfair Display cho heading; Inter cho body. Cormorant Garamond chỉ tùy ch�
 Kiểm tra glyph tiếng Việt và font fallback. Body 16–18px, line-height 1.6; label >=14px.
 Hero clamp(2.5rem,7vw,6rem), không cắt tên có dấu.
 Container ~1120px; gutter 20px mobile/32px desktop; section 64px/104px.
-Spacing 4/8/12/16/24/32/48/64; radius 4–12px; hit area >=44×44px.
+Spacing 4/8/12/16/24/32/48/64; radius 4–20px (card lớn 18–20px); hit area >=44×44px.
+Shadow mềm, blur lớn, opacity thấp; hover tăng nhẹ depth, không đổi layout.
 
 Hero typography lớn, phong bì tinh tế và tên/ngày rõ.
 About hai cột ảnh/chữ, mobile xếp một cột.

@@ -15,7 +15,7 @@ interface TiltCardProps {
 export default function TiltCard({
   children,
   className = "",
-  maxTilt = 5,
+  maxTilt = 6,
 }: TiltCardProps) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -30,7 +30,7 @@ export default function TiltCard({
     const rotateX = (0.5 - py) * 2 * maxTilt;
     node.style.setProperty("--tilt-x", `${rotateX.toFixed(2)}deg`);
     node.style.setProperty("--tilt-y", `${rotateY.toFixed(2)}deg`);
-    node.style.setProperty("--tilt-lift", "-3px");
+    node.style.setProperty("--tilt-lift", "-5px");
     node.style.setProperty("--glare-x", `${(px * 100).toFixed(1)}%`);
     node.style.setProperty("--glare-y", `${(py * 100).toFixed(1)}%`);
   };

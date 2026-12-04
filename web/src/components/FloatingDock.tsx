@@ -13,8 +13,16 @@ interface FloatingDockProps {
 export default function FloatingDock({ url, title, musicUrl }: FloatingDockProps) {
   const [qrOpen, setQrOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   const closeQr = useCallback(() => setQrOpen(false), []);
+
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 220);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!qrOpen) return;
@@ -45,7 +53,11 @@ export default function FloatingDock({ url, title, musicUrl }: FloatingDockProps
 
   return (
     <>
-      <div className="floating-dock">
+      <div
+        className={`floating-dock${visible ? " is-visible" : ""}`}
+        inert={!visible}
+        aria-hidden={!visible}
+      >
         <MusicToggle src={musicUrl} />
         <button
           type="button"

@@ -15,8 +15,8 @@ Giữ Blue Elegance; hiệu ứng hỗ trợ thiệp/ảnh, không che ngày/CTA
 ## TiltCard contract
 
 Chạy khi (hover:hover) và (pointer:fine) và không reduced motion.
-Perspective ~1000px, rotateX/Y tối đa ±4–6°, translateY khoảng -3px; đây là giá trị đề xuất để review.
-Tâm card góc 0; clamp; pointerleave/pointercancel/blur/unmount reset.
+Perspective ~1100px, rotateX/Y tối đa ±6°, translateY khoảng -5px; ticket lớn dùng ±3°.
+Hover thêm shadow mềm và scale ảnh nhẹ; không đổi layout. Tâm card góc 0; clamp; pointerleave/pointercancel/blur/unmount reset.
 Pointer event + CSS variables; RAF nếu cần, không set React state mỗi pixel.
 Outer wrapper hover, inner wrapper tilt, scroll reveal ở wrapper khác: không tranh ghi transform.
 Glare pointer-events:none, không làm chữ thiếu tương phản.
@@ -45,6 +45,8 @@ Không dùng GSAP và thư viện motion khác cho cùng một công việc.
 
 - [ ] Click không lệch khi hover; reset đúng khi rời/cancel.
 - [x] Envelope: click/Enter/Space mở, text fade, card không đè tiêu đề; ảnh `desktop-envelope-opening.png`.
+- [x] Hero/ticket hover 3D: `desktop-hero-hover.png`, `desktop-event-hover.png`; transform matrix3d có rotate/lift.
+- [x] Mobile: tắt tilt, ẩn dock, form 1 cột; ảnh `mobile-full.png`, `mobile-rsvp.png`.
 - [ ] Touch/coarse pointer không tilt, tap và keyboard đủ chức năng.
 - [ ] Đổi reduced motion lúc đang mở được.
 - [ ] Tắt WebGL/context loss/texture lỗi vẫn hiện poster.

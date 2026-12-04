@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Countdown from "@/components/Countdown";
 import ShareActions from "@/components/ShareActions";
+import TiltCard from "@/components/TiltCard";
 import type { EventContent } from "@/content/types";
 import { formatEventDate, formatEventTime, getDateParts } from "@/lib/event";
 
@@ -28,7 +29,8 @@ export default function EventSection({
         </div>
 
         <div className="event-wrap" data-reveal>
-          <div className="ticket">
+          <TiltCard maxTilt={3} className="ticket-tilt">
+            <div className="ticket">
             <div className="ticket__main">
               <div className="ticket__date">
                 <span className="ticket__day">{parts.day}</span>
@@ -83,7 +85,8 @@ export default function EventSection({
                 icsUrl="/api/calendar"
               />
             </aside>
-          </div>
+            </div>
+          </TiltCard>
         </div>
       </div>
     </section>

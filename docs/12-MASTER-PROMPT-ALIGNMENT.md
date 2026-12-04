@@ -72,6 +72,31 @@ Bug từ ảnh review:
 
 Ảnh: `docs/mockups/desktop-envelope.png`, `desktop-envelope-opening.png`, `mobile-envelope.png`, `mobile-envelope-opening.png`.
 
+## Round 3 · Soft UI + 3D hover + mobile (04/12/2026)
+
+Mục tiêu: mềm mại hơn, có chiều sâu 3D khi hover, và gọn hơn trên điện thoại.
+
+Đã làm:
+
+- Tokens: shadow mềm hơn, radius card 12–20px, thêm `--shadow-hover`, `--ease-soft`.
+- Nền: thêm hai lớp radial blue/champagne rất nhẹ + paper grain; giữ contrast.
+- 3D hover:
+  - TiltCard: perspective 1100px, tối đa ±6°, lift -5px, glare.
+  - Hero postcard, About portrait, gallery: shadow + scale ảnh khi hover.
+  - Event ticket: TiltCard riêng ±3°, shadow lớn hơn.
+  - Envelope: hover nhấc + rotateX nhẹ.
+  - Tất cả hiệu ứng hover nằm trong `(hover:hover) and (pointer:fine)`; touch/reduced-motion tắt.
+- Responsive:
+  - Ẩn floating dock trên mobile để không che form/nút.
+  - Dock desktop chỉ hiện sau khi scroll >220px.
+  - Choice RSVP xếp 1 cột ở ≤420px.
+  - Giảm padding section/panel/ticket, thu gọn countdown, QR, portrait, gallery ở ≤600px.
+  - Giữ scroll-margin cho anchor và focus `#main`.
+- QA:
+  - Playwright hover hero → `matrix3d` có rotate/lift.
+  - Playwright hover ticket → `matrix3d` có rotate/lift.
+  - Ảnh: `desktop-hero-hover.png`, `desktop-event-hover.png`, mobile full/rsvp.
+
 ## Ghi chú nội dung
 
 - Quote mặc định: “Mỗi kết thúc chỉ là khởi đầu của một điều mới.” — nội dung gợi ý, admin sửa/xóa được.
