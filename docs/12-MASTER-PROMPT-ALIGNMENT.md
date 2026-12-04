@@ -50,6 +50,28 @@ Không bịa tên trung tâm, địa chỉ, Maps, trường, ngành, lịch trì
 - [x] Paper texture nhẹ, không giảm contrast.
 - [x] Build/typecheck/test, screenshot desktop/mobile, deploy.
 
+## Round 2 · Envelope UX (04/12/2026)
+
+Bug từ ảnh review:
+
+- Card `translateY(-34%)` đè lên tên/ngày phía trên.
+- Dòng “Trân trọng kính mời” trên card bị mép phong bì che.
+- Chỉ nút mới mở được; bấm vào phong bì không có tác dụng.
+- Nút “Mở thiệp mời” bị focus ring tối, trông như viền đôi.
+
+Đã sửa:
+
+- Fade kicker/tên/ngày/hint/actions khi `is-opening`; card không còn tranh chữ.
+- Nội dung card dồn lên đầu (brand, monogram, note) để nhìn thấy khi trồi lên.
+- Thêm blue liner, gold band, hint “Nhấn để mở”, seal có viền champagne.
+- Toàn bộ `.envelope-stage` là `role="button"`, click/Enter/Space đều mở; focus ring champagne.
+- Giảm translate còn `-31%`, thêm shadow/paper depth; overlay biến mất sau ~950ms.
+- Mobile ẩn dòng note trên card để mép V của phong bì không cắt chữ.
+- Sau khi mở, focus chuyển vào `#main` (tabIndex -1) để keyboard không bị mất ngữ cảnh.
+- Playwright xác nhận click phong bì → overlay count 0.
+
+Ảnh: `docs/mockups/desktop-envelope.png`, `desktop-envelope-opening.png`, `mobile-envelope.png`.
+
 ## Ghi chú nội dung
 
 - Quote mặc định: “Mỗi kết thúc chỉ là khởi đầu của một điều mới.” — nội dung gợi ý, admin sửa/xóa được.

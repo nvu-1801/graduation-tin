@@ -4,7 +4,7 @@ Giữ Blue Elegance; hiệu ứng hỗ trợ thiệp/ảnh, không che ngày/CTA
 
 | Vị trí | Hiệu ứng |
 | --- | --- |
-| Envelope Hero | Nắp mở perspective, thiệp nâng nhẹ và shadow |
+| Envelope Hero | Click/Enter/Space mở; nắp perspective; text chrome fade; card trồi lên, không đè tên/ngày |
 | Event ticket/ảnh chủ đạo | Pointer-follow tilt + shadow/glare nhẹ |
 | Gallery | Tilt desktop, tap/click mở lightbox |
 | Photo story | Một scene postcard 3D, góc đổi theo scroll; enhancement có poster |
@@ -44,6 +44,7 @@ Không dùng GSAP và thư viện motion khác cho cùng một công việc.
 Đo trên điện thoại thật; không báo 60fps nếu chưa đo.
 
 - [ ] Click không lệch khi hover; reset đúng khi rời/cancel.
+- [x] Envelope: click/Enter/Space mở, text fade, card không đè tiêu đề; ảnh `desktop-envelope-opening.png`.
 - [ ] Touch/coarse pointer không tilt, tap và keyboard đủ chức năng.
 - [ ] Đổi reduced motion lúc đang mở được.
 - [ ] Tắt WebGL/context loss/texture lỗi vẫn hiện poster.

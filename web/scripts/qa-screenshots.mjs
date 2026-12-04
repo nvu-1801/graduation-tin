@@ -55,6 +55,22 @@ try {
     path: path.join(outDir, "desktop-envelope.png"),
     fullPage: false,
   });
+
+  const opening = await browser.newPage({
+    viewport: { width: 1440, height: 1000 },
+    deviceScaleFactor: 1,
+  });
+  await opening.goto(baseUrl, { waitUntil: "networkidle" });
+  await opening.locator(".envelope-stage").click();
+  await opening.waitForTimeout(380);
+  await opening.screenshot({
+    path: path.join(outDir, "desktop-envelope-opening.png"),
+    fullPage: false,
+  });
+  await opening.waitForTimeout(900);
+  console.log("envelope overlay after open:", await opening.locator(".envelope-overlay").count());
+  await opening.close();
+
   await openInvitation(desktop);
   await desktop.screenshot({
     path: path.join(outDir, "desktop-full.png"),
@@ -77,6 +93,13 @@ try {
     path: path.join(outDir, "mobile-envelope.png"),
     fullPage: false,
   });
+  await mobile.locator(".envelope-stage").click();
+  await mobile.waitForTimeout(380);
+  await mobile.screenshot({
+    path: path.join(outDir, "mobile-envelope-opening.png"),
+    fullPage: false,
+  });
+  await mobile.waitForTimeout(900);
   await openInvitation(mobile);
   await mobile.screenshot({
     path: path.join(outDir, "mobile-full.png"),

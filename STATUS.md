@@ -43,6 +43,8 @@ Workspace: `D:\backup\Graduation\Graduation-Tin`.
 | `/admin` khi chưa login | 307 → `/admin/login` |
 | Vercel auto-deploy | Ready sau ~48s; alias production 200; HTML có quote + thanks-band + hero SVG |
 | Admin login production | PASS, vào `/admin`, h1 “Tổng quan”, 4 stat cards |
+| Envelope click-to-open | PASS: click `.envelope-stage` → overlay count 0 sau ~950ms |
+| Envelope opening layout | PASS: ảnh `desktop-envelope-opening.png`, tên/ngày fade, card không đè |
 | Ảnh mockup | `docs/mockups/` gồm desktop/mobile/event/rsvp/gallery/admin-login/admin-dashboard |
 
 ## Còn lại / khuyến nghị

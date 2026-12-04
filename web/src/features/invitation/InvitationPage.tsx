@@ -58,7 +58,7 @@ export default function InvitationPage({
         </div>
       ) : null}
 
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <Hero event={event} heroImage={heroImage} />
         <About event={event} />
         <EventSection event={event} siteUrl={siteUrl} />
