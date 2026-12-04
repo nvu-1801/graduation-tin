@@ -8,6 +8,7 @@ Workspace: `D:\backup\Graduation\Graduation-Tin`.
 - App Next.js 15 trong `web/` (App Router, TypeScript, font self-host Playfair + Inter + Cormorant).
 - 8 section, envelope, countdown, gallery lightbox, tilt 3D, reduced-motion fallback.
 - UI cập nhật theo Master Prompt: hero editorial, About có heading/quote/Class of 2026, Thank You nền navy, mobile menu, active nav, paper texture, hero still-life SVG.
+- Envelope UX round 2: click/Enter/Space mở, fade tên/ngày khi mở, card không đè tiêu đề, liner/band/hint, mobile ẩn note bị cắt, focus chuyển vào `#main`.
 - Form RSVP/lời chúc + Route Handler validate/idempotency/rate limit; RPC transaction.
 - Admin: đăng nhập Supabase Auth, allowlist UUID, thống kê RSVP, duyệt lời chúc, sửa nội dung, upload/thay/xóa ảnh, quản lý hành trình.
 - **Database đã apply** (5 migration + seed): bảng, RLS, intake RPC, Storage bucket, quyền service_role.
@@ -16,9 +17,9 @@ Workspace: `D:\backup\Graduation\Graduation-Tin`.
 - ICS, QR, OG image, JSON-LD, health check.
 - MCP Supabase khai báo trong `opencode.json` (chưa OAuth).
 - CI GitHub Actions: typecheck + test + build.
-- Git public: **https://github.com/nvu-1801/graduation-tin** · branch `main` · commit UI `c6e242d`.
+- Git public: **https://github.com/nvu-1801/graduation-tin** · branch `main` · commit UI/envelope `a950579`.
 - Vercel production: **https://graduation-tin.vercel.app** · project `graduation-tin` · Root Directory `web` · auto-deploy từ `main`.
-- Deployment UI mới: `graduation-4oe8muumv…` Ready ~48s; production health ok, HTML có quote/thanks-band/hero SVG.
+- Deployment mới: `graduation-8k4rq1njv…` Ready ~44s; production health ok; HTML có hint “Nhấn để mở”.
 - `NEXT_PUBLIC_SITE_URL` = production URL; env Supabase đã cấu hình Production.
 
 ## Kiểm chứng đã chạy
@@ -43,8 +44,9 @@ Workspace: `D:\backup\Graduation\Graduation-Tin`.
 | `/admin` khi chưa login | 307 → `/admin/login` |
 | Vercel auto-deploy | Ready sau ~48s; alias production 200; HTML có quote + thanks-band + hero SVG |
 | Admin login production | PASS, vào `/admin`, h1 “Tổng quan”, 4 stat cards |
-| Envelope click-to-open | PASS: click `.envelope-stage` → overlay count 0 sau ~950ms |
-| Envelope opening layout | PASS: ảnh `desktop-envelope-opening.png`, tên/ngày fade, card không đè |
+| Envelope click-to-open | PASS: click `.envelope-stage` → overlay count 0 sau ~950ms; focus vào `#main` |
+| Envelope production | PASS: overlay 1 → 0, `is-opening` xuất hiện, focus `main` |
+| Envelope opening layout | PASS: ảnh `desktop-envelope-opening.png`, `mobile-envelope-opening.png`; tên/ngày fade, card không đè |
 | Ảnh mockup | `docs/mockups/` gồm desktop/mobile/event/rsvp/gallery/admin-login/admin-dashboard |
 
 ## Còn lại / khuyến nghị

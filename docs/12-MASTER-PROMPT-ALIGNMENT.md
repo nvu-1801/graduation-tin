@@ -70,7 +70,7 @@ Bug từ ảnh review:
 - Sau khi mở, focus chuyển vào `#main` (tabIndex -1) để keyboard không bị mất ngữ cảnh.
 - Playwright xác nhận click phong bì → overlay count 0.
 
-Ảnh: `docs/mockups/desktop-envelope.png`, `desktop-envelope-opening.png`, `mobile-envelope.png`.
+Ảnh: `docs/mockups/desktop-envelope.png`, `desktop-envelope-opening.png`, `mobile-envelope.png`, `mobile-envelope-opening.png`.
 
 ## Ghi chú nội dung
 

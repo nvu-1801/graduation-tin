@@ -46,7 +46,7 @@ Hướng dẫn chi tiết: [docs/05-SUPABASE-MCP.md](docs/05-SUPABASE-MCP.md).
 ## Đã có gì
 
 - 8 section: Hero/phong bì, About, Event + countdown, Journey (ẩn nếu trống), Gallery + lightbox, Start, RSVP + guestbook, Thanks.
-- Phong bì mở 3D bằng CSS, tilt card theo pointer, reduced-motion fallback, ảnh placeholder có nhãn.
+- Phong bì mở 3D bằng CSS, click/Enter/Space hoặc nút đều mở; tilt card theo pointer, reduced-motion fallback, ảnh placeholder có nhãn.
 - Form RSVP + lời chúc gọi Route Handler, validate, idempotency, rate limit, transaction qua RPC Supabase.
 - Admin: đăng nhập Supabase Auth + allowlist UUID; xem/thống kê RSVP; duyệt/xóa lời chúc; sửa event_info; upload/thay/xóa ảnh; quản lý mốc hành trình.
 - Supabase: 5 migration (schema, RLS/helper, intake RPC, Storage, service_role), seed nội dung thật, file `apply-all.sql`.
