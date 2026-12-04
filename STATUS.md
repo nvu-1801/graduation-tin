@@ -18,9 +18,9 @@ Workspace: `D:\backup\Graduation\Graduation-Tin`.
 - ICS, QR, OG image, JSON-LD, health check.
 - MCP Supabase khai báo trong `opencode.json` (chưa OAuth).
 - CI GitHub Actions: typecheck + test + build.
-- Git public: **https://github.com/nvu-1801/graduation-tin** · branch `main` · commit UI/envelope `a950579`.
+- Git public: **https://github.com/nvu-1801/graduation-tin** · branch `main` · commit soft UI `326dc2e`.
 - Vercel production: **https://graduation-tin.vercel.app** · project `graduation-tin` · Root Directory `web` · auto-deploy từ `main`.
-- Deployment mới: `graduation-8k4rq1njv…` Ready ~44s; production health ok; HTML có hint “Nhấn để mở”.
+- Deployment mới: `graduation-ayv70pz4w…` Ready ~46s; production health ok.
 - `NEXT_PUBLIC_SITE_URL` = production URL; env Supabase đã cấu hình Production.
 
 ## Kiểm chứng đã chạy
@@ -51,6 +51,7 @@ Workspace: `D:\backup\Graduation\Graduation-Tin`.
 | 3D hover hero | PASS: hover postcard → `matrix3d` có rotate/lift; ảnh `desktop-hero-hover.png` |
 | 3D hover ticket | PASS: hover ticket → `matrix3d` có rotate/lift; ảnh `desktop-event-hover.png` |
 | Mobile responsive | PASS: dock ẩn, choice 1 cột ≤420, spacing/countdown/QR gọn; ảnh `mobile-full.png`, `mobile-rsvp.png` |
+| Production UI | PASS: desktop hero tilt `true`, mobile dock `none`, mobile choice 1 cột, mobile tilt `none` |
 | Ảnh mockup | `docs/mockups/` gồm desktop/mobile/event/rsvp/gallery/admin-login/admin-dashboard |
 
 ## Còn lại / khuyến nghị

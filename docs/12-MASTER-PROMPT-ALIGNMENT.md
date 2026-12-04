@@ -95,6 +95,7 @@ Mục tiêu: mềm mại hơn, có chiều sâu 3D khi hover, và gọn hơn tr�
 - QA:
   - Playwright hover hero → `matrix3d` có rotate/lift.
   - Playwright hover ticket → `matrix3d` có rotate/lift.
+  - Production: desktop tilt `true`, mobile dock `none`, mobile choice 1 cột, mobile tilt `none`.
   - Ảnh: `desktop-hero-hover.png`, `desktop-event-hover.png`, mobile full/rsvp.
 
 ## Ghi chú nội dung
